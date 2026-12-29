@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mendes Clinic | Atendimento Digital</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236d7cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233441b8%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M11%2047V21l15%2018%206-13%206%2013%2015-18v26%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%208v11M26.500%2013.500h11%22%20stroke%3D%22%238ff0d6%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<style>
+
+:root{
+ --navy:#172554;--teal:#4f46e5;--mint:#eef2ff;--bg:#f5f7fc;
+ --ink:#18233d;--muted:#71809a;--line:#e6eaf2;--white:#fff;
+ --shadow:0 18px 48px rgba(23,37,84,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7f8fd 0%,#eef2ff 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit}
+.app{height:100vh;height:100dvh;min-height:480px;display:flex;flex-direction:column}
+.top{height:78px;flex:none;background:linear-gradient(110deg,#172554,#312e81);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,34px);border:0;box-shadow:0 8px 28px #17255420}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:15px;background:#fff;color:#4338ca;display:grid;place-items:center;font-size:21px;font-weight:800;box-shadow:0 8px 18px #090f2b35}.logo svg{width:100%;height:100%;display:block}
+.brand h1{font-size:18px;margin:0;color:#fff;letter-spacing:-.3px}.brand p{margin:4px 0 0;color:#c7d2fe;font-size:12px}
+.status{font-size:11px;font-weight:650;color:#d1fae5;background:#ffffff16;border:1px solid #ffffff2b;padding:9px 13px;border-radius:30px}
+.layout{display:grid;grid-template-columns:minmax(285px,350px) minmax(0,1fr);gap:18px;padding:20px;min-height:0;flex:1}
+.sidebar,.chat{background:var(--white);border:1px solid #e7eaf3;border-radius:22px;box-shadow:var(--shadow);min-height:0}
+.sidebar{display:flex;flex-direction:column;overflow:hidden}
+.sidehead{padding:23px 20px 16px}.sidehead h2{font-size:19px;margin:0 0 6px;color:var(--navy);letter-spacing:-.4px}.sidehead p{font-size:12px;color:var(--muted);margin:0 0 16px}
+.search{width:100%;border:1px solid var(--line);background:#f8f9fd;border-radius:12px;padding:12px 14px;outline:none;color:var(--ink);transition:.2s}
+.filters{display:flex;gap:7px;padding:0 20px 15px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:11px;color:#64708a;cursor:pointer;transition:.18s}.filter.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 5px 12px #4f46e526}
+.list{flex:1;min-height:0;overflow:auto;overflow-x:hidden;border-top:1px solid var(--line)}
+.person{width:100%;padding:14px 17px;display:flex;gap:12px;align-items:center;border:0;border-bottom:1px solid #f0f2f7;background:transparent;color:inherit;text-align:left;cursor:pointer;transition:background .18s}
+.person:hover{background:#f8f9ff}.person.selected{background:#eef2ff;box-shadow:inset 4px 0 var(--teal)}
+.avatar{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e0e7ff,#ede9fe);color:#3730a3;display:grid;place-items:center;font-weight:750;font-size:13px;flex-shrink:0}
+.person:nth-child(4n+2) .avatar{background:#ffedd5;color:#9a3412}.person:nth-child(4n+3) .avatar{background:#fce7f3;color:#9d174d}.person:nth-child(4n+4) .avatar{background:#dbeafe;color:#1d4ed8}
+.personinfo{min-width:0;flex:1}.personline{display:flex;justify-content:space-between;gap:7px;align-items:center}.person strong{font-size:12px;color:#202b48}.person small{font-size:10px;color:var(--muted)}.preview{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px;min-width:0}.tag{font-size:9px;color:#4338ca;background:#eef2ff;padding:4px 7px;border-radius:8px;white-space:nowrap;align-self:flex-end}
+.chat{display:flex;flex-direction:column;overflow:hidden}
+.chathead{height:76px;flex:none;padding:0 23px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#fff}
+.contact{display:flex;align-items:center;gap:12px;min-width:0}.contact h3{margin:0;font-size:14px;color:#202b48}.contact p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.tools{display:flex;gap:8px;align-items:center}.tool{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;color:#52617e;font-size:11px;cursor:pointer;transition:.18s}.tool:hover{border-color:#c7d2fe;color:#4338ca;background:#f8f9ff}#resolve{background:#172554;border-color:#172554;color:#fff}
+.messages{flex:1;min-height:0;overflow:auto;padding:26px clamp(16px,4vw,58px);background:linear-gradient(180deg,#f8f9ff,#f5f7fc)}
+.day{text-align:center;font-size:10px;font-weight:650;letter-spacing:.7px;color:#9aa4b8;margin:0 0 22px}
+.msg{display:flex;margin:13px 0;align-items:flex-end;gap:8px}.msg.patient{justify-content:flex-start}.msg.agent{justify-content:flex-end}
+.msg>div{max-width:min(74%,560px);min-width:0;display:flex;flex-direction:column;align-items:flex-start}.msg.agent>div{align-items:flex-end}
+.bubble{max-width:100%;padding:13px 16px;border-radius:17px;font-size:13.5px;line-height:1.55;box-shadow:0 3px 12px #1725540a;white-space:pre-wrap;overflow-wrap:anywhere}
+.patient .bubble{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;color:#33415e}.agent .bubble{background:linear-gradient(135deg,#4f46e5,#4338ca);border:1px solid #4f46e5;color:#fff;border-bottom-right-radius:5px}
+.time{font-size:9px;color:#9aa4b8;margin:6px 3px 0}.agent .time{text-align:right}
+.composer{padding:16px 22px 18px;border-top:1px solid var(--line);background:#fff;flex:none}.hint{font-size:10px;color:var(--muted);margin:0 0 10px}
+.compose-row{display:flex;gap:10px;align-items:center}.compose-row input{flex:1;min-width:0;border:1px solid var(--line);background:#f8f9fd;border-radius:13px;padding:14px 16px;outline:none;font-size:13px;color:var(--ink);transition:.2s}
+.compose-row input:focus,.search:focus{border-color:#818cf8;box-shadow:0 0 0 4px #4f46e51a;background:#fff}
+.send{border:0;background:linear-gradient(135deg,#4f46e5,#3730a3);color:#fff;border-radius:12px;padding:14px 20px;font-weight:650;cursor:pointer;box-shadow:0 7px 16px #4338ca25;transition:transform .16s,filter .16s}.send:hover{filter:brightness(1.08)}.send:active{transform:scale(.97)}
+.empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}.empty b{display:block;color:var(--navy);font-size:17px;margin-bottom:7px}
+.footnote{padding:0 22px 12px;font-size:9px;color:#9aa4b8}
+.toast{position:fixed;bottom:20px;right:20px;z-index:10;max-width:calc(100vw - 40px);background:#172554;color:#fff;padding:12px 16px;border-radius:12px;font-size:12px;box-shadow:0 12px 28px #17255430}
+.done{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:#eef2ff;border-top:1px solid #dbe3ff;font-size:13px}.done[hidden]{display:none}.done div{display:flex;gap:8px}.done .send{padding:9px 16px;font-size:12px}
+button:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}button:disabled,input:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:900px){.layout{grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:12px;padding:12px}.tools{gap:5px}.tool{padding:8px;font-size:10px}}
+@media(max-width:760px){
+ .top{height:66px;padding:0 14px}.brand{gap:10px}.brand h1{font-size:16px}.brand p{font-size:10px}.logo{width:39px;height:39px;border-radius:12px}.status{font-size:10px;padding:7px 9px}
+ .layout{display:flex;flex-direction:column;padding:9px;gap:9px}.sidebar{height:34dvh;min-height:190px;flex:none}.chat{height:auto;min-height:0;flex:1}
+ .sidehead{padding:13px 14px 10px}.sidehead h2{font-size:16px}.sidehead p{margin-bottom:10px}.filters{padding:0 14px 10px;gap:5px}.filter{padding:6px 9px;font-size:10px}
+ .person{padding:9px 12px}.person .preview{max-width:155px}.chathead{height:auto;min-height:64px;padding:8px 10px;gap:7px}.contact{gap:8px}.contact .avatar{width:36px;height:36px}.contact h3{font-size:12px}.contact p{font-size:10px}
+ .tools{flex-direction:column;gap:4px}.tool{padding:5px 7px;font-size:9px}.messages{padding:16px 12px}.msg>div{max-width:88%}.bubble{font-size:13px;padding:11px 13px}
+ .composer{padding:11px 12px}.hint,.footnote{display:none}.compose-row{gap:7px}.compose-row input{padding:12px;font-size:12px}.send{padding:12px 14px;font-size:12px}.done{padding:8px 12px}
+}
+@media(max-width:390px){.status{font-size:9px;padding:6px 7px}.tools{max-width:104px}.tool{font-size:8px;padding:5px}.person .preview{max-width:125px}.tag{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* NOVA IDENTIDADE VISUAL — Mendes Clinic */
+:root{
+ --navy:#173b35;--teal:#147d6b;--mint:#e5f3ee;--bg:#f3f6f3;
+ --ink:#20332e;--muted:#778780;--line:#e2eae5;--white:#fff;
+ --shadow:0 16px 42px rgba(26,61,51,.09)
+}
+html{background:#f3f6f3}
+body{background:radial-gradient(ellipse at 8% 0%,#e4f1eb 0,transparent 34%),linear-gradient(135deg,#f7f9f6 0%,#edf3ef 100%);color:var(--ink)}
+.app{min-height:560px}
+.top{height:86px;background:linear-gradient(112deg,#123b34 0%,#176354 58%,#21836e 100%);padding:0 clamp(18px,4vw,54px);box-shadow:0 10px 30px rgba(18,59,52,.18);position:relative;isolation:isolate}
+.top:after{content:"";position:absolute;z-index:-1;right:8%;top:-70px;width:260px;height:220px;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}
+.brand{gap:15px}.logo{width:49px;height:49px;border-radius:16px;background:linear-gradient(145deg,#fff,#e8f4ed);color:#176354;box-shadow:0 7px 18px #082c253b;overflow:hidden}
+.brand h1{font-size:19px;letter-spacing:-.55px;font-weight:750}.brand p{color:#c4e3d7;font-size:11px;letter-spacing:.15px}
+.status{color:#d8f8e8;background:#ffffff12;border:1px solid #b9e9d433;padding:9px 14px;font-size:11px;letter-spacing:.15px}
+.layout{grid-template-columns:minmax(290px,360px) minmax(0,1fr);gap:20px;padding:22px clamp(14px,2.5vw,34px)}
+.sidebar,.chat{border:1px solid #e2eae5;border-radius:20px;box-shadow:0 12px 36px rgba(30,65,54,.07);background:rgba(255,255,255,.96)}
+.sidebar{border-radius:20px}.sidehead{padding:25px 22px 17px}.sidehead h2{font-size:20px;color:#173b35;letter-spacing:-.55px}.sidehead p{font-size:11px;color:#87958e;margin:5px 0 17px}
+.search{border:1px solid #e1e9e3;background:#f7faf7;border-radius:12px;padding:13px 14px;font-size:12px}.search::placeholder,.compose-row input::placeholder{color:#9aa8a1}
+.filters{padding:0 22px 16px;gap:7px}.filter{border:1px solid #e2eae5;background:#f8faf8;border-radius:9px;padding:8px 13px;font-size:10px;font-weight:650;color:#6d7d75}.filter.active{background:#176b5b;border-color:#176b5b;color:white;box-shadow:0 5px 12px #176b5b26}
+.list{border-top:1px solid #edf1ed}.person{padding:14px 18px;border-bottom:1px solid #f0f4f0}.person:hover{background:#f5faf6}.person.selected{background:#edf7f1;box-shadow:inset 3px 0 #21836e}.avatar{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#d8eee3,#edf6ef);color:#176354;font-size:12px}.person:nth-child(4n+2) .avatar{background:#f6ead7;color:#96672d}.person:nth-child(4n+3) .avatar{background:#f4e5e8;color:#9b5968}.person:nth-child(4n+4) .avatar{background:#e4edf4;color:#426d8b}
+.person strong{font-size:12px;color:#263b34;font-weight:700}.person small{font-size:10px;color:#8a9991}.preview{font-size:10.5px;color:#829189}.tag{font-size:9px;color:#176b5b;background:#e7f4ed;padding:5px 8px;border-radius:7px;font-weight:650}
+.chat{border-radius:20px}.chathead{height:82px;padding:0 25px;background:#fff;border-bottom:1px solid #e8eee9}.contact{gap:13px}.contact .avatar{border-radius:15px}.contact h3{font-size:14px;color:#203b33;font-weight:750}.contact p{font-size:10.5px;color:#84948b}
+.tools{gap:9px}.tool{border:1px solid #e2eae5;background:#fff;border-radius:9px;padding:9px 12px;color:#63766c;font-size:10px;font-weight:650}.tool:hover{border-color:#a8cdbb;color:#176b5b;background:#f3faf5}#resolve{background:#176b5b;border-color:#176b5b;color:#fff}#resolve:hover{background:#105749}
+.messages{padding:28px clamp(18px,4vw,64px);background-color:#f6f9f6;background-image:radial-gradient(#dbe8df 0.7px,transparent .7px);background-size:22px 22px}.day{font-size:9px;letter-spacing:1.1px;color:#93a39a;background:#ffffffd9;border:1px solid #e6eee8;border-radius:30px;width:max-content;padding:7px 13px;margin:0 auto 25px}
+.msg{gap:9px;margin:15px 0}.bubble{padding:13px 16px;border-radius:16px;font-size:13px;line-height:1.6;box-shadow:0 4px 14px rgba(27,66,52,.055)}.patient .bubble{background:#fff;border:1px solid #e5ece6;border-bottom-left-radius:5px;color:#344a40}.agent .bubble{background:linear-gradient(135deg,#21836e,#176354);border:1px solid #176b5b;color:#fff;border-bottom-right-radius:5px;box-shadow:0 6px 16px #176b5b20}.time{font-size:9px;color:#98a69e;margin:6px 4px 0}
+.composer{padding:17px 24px 19px;border-top:1px solid #e7eee8;background:#fff}.hint{font-size:10px;line-height:1.5;color:#89978f;margin-bottom:11px}.compose-row{gap:11px}.compose-row input{border:1px solid #e1eae3;background:#f7faf7;border-radius:12px;padding:14px 16px;font-size:12px}.compose-row input:focus,.search:focus{border-color:#70b99d;box-shadow:0 0 0 4px #21836e16;background:#fff}.send{border:0;background:linear-gradient(135deg,#21836e,#176354);border-radius:11px;padding:14px 21px;font-size:12px;font-weight:700;box-shadow:0 7px 16px #176b5b24}.send:hover{filter:brightness(1.07)}
+.empty{color:#829189}.empty b{color:#214b3e;font-size:18px;letter-spacing:-.3px}.footnote{color:#9aa79f;font-size:9px;padding:0 24px 13px}.done{background:#edf7f1;border-top:1px solid #dcece1;color:#245343}.done .send{padding:9px 16px}.toast{background:#173b35;border-radius:11px;box-shadow:0 12px 28px #173b3530}
+button:focus-visible{outline:3px solid #8cc9ad;outline-offset:2px}
+@media(max-width:900px){.layout{gap:13px;padding:14px}.chathead{padding:0 16px}}
+@media(max-width:760px){.top{height:70px;padding:0 14px}.brand h1{font-size:16px}.brand p{font-size:9px}.logo{width:40px;height:40px}.layout{padding:9px;gap:9px}.sidebar{border-radius:15px}.chat{border-radius:15px}.sidehead{padding:13px 14px 10px}.filters{padding:0 14px 10px}.person{padding:9px 12px}.chathead{padding:8px 10px}.messages{padding:16px 12px}.composer{padding:11px 12px}.done{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.person,.filter,.tool,.send{transition:none!important}}
+
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d7cff"/><stop offset="1" stop-color="#3441b8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><path d="M11 47V21l15 18 6-13 6 13 15-18v26" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 8v11M26.500 13.500h11" stroke="#8ff0d6" stroke-width="4" stroke-linecap="round"/></svg></div><div><h1>Mendes Clinic</h1><p>Atendimento digital • Central de relacionamento</p></div></div><div class="status">● Atendimento disponível</div></header>
+<main class="layout"><aside class="sidebar"><div class="sidehead"><h2>Conversas</h2><p id="count">70 pacientes • simulação de atendimento</p><input class="search" id="search" placeholder="Buscar paciente ou assunto..."></div><div class="filters"><button class="filter active" data-filter="todos">Todas</button><button class="filter" data-filter="pendente">Pendentes</button><button class="filter" data-filter="resolvido">Resolvidas</button></div><div class="list" id="list"></div></aside>
+<section class="chat"><div class="chathead" id="chathead"><div class="contact"><div class="avatar">MC</div><div><h3>Central de atendimento</h3><p>Selecione uma conversa para começar</p></div></div><div class="tools"><button class="tool" id="clear">Limpar conversa</button><button class="tool" id="resolve">Marcar como resolvida</button></div></div><div class="messages" id="messages"><div class="empty"><div><b>Bem-vindo ao atendimento digital</b>Escolha um paciente na lista para iniciar a conversa.<br>Faça perguntas, peça esclarecimentos e oriente o paciente. Ele responderá às perguntas do atendente de forma contextual e humanizada.</div></div></div><div class="done" id="done" role="status" hidden><strong>✓ Atendimento finalizado</strong><div><button class="tool" type="button" id="done-restart">Reiniciar chat</button><button class="send" type="button" id="done-ok">OK</button></div></div><div class="composer"><p class="hint">Converse naturalmente: o paciente responderá às perguntas feitas pelo atendente, fornecerá informações quando solicitado e reagirá às orientações sem repetir automaticamente a mensagem anterior. Respostas simuladas para treinamento.</p><div class="compose-row"><input id="reply" maxlength="1000" autocomplete="off" aria-label="Mensagem" placeholder="Escreva sua mensagem..." disabled><button class="send" id="send" disabled>Enviar ↗</button></div></div><div class="footnote">Ambiente demonstrativo para treinamento. Não utiliza dados reais de pacientes.</div></section></main></div><div class="toast" id="toast" role="status"></div>
+<script>
+const seed=[
+['Ana Paula','Bom dia! Gostaria de saber se minha consulta de amanhã está confirmada.','Agendamento'],['Carlos Eduardo','Não vou conseguir comparecer hoje. Como faço para remarcar?','Ausência'],['Mariana Souza','Estou esperando há bastante tempo. Podem verificar meu atendimento?','Reclamação'],['João Pedro','Qual é o endereço da clínica? É perto do centro?','Informação'],['Fernanda Lima','Vocês atendem por ordem de chegada ou somente com horário marcado?','Dúvida'],['Rafael Santos','Boa tarde! Confirmo minha presença na consulta de sexta-feira.','Confirmação'],['Beatriz Oliveira','Gostaria de saber quais documentos preciso levar na primeira consulta.','Dúvida'],['Lucas Almeida','O telefone está chamando, mas ninguém atende. Existe outro contato?','Reclamação'],['Camila Rocha','Tem algum horário disponível no período da tarde?','Agendamento'],['Pedro Henrique','Preciso cancelar meu horário. Posso fazer por aqui?','Ausência'],['Juliana Costa','O atendimento atrasou. Vocês conseguem me informar a previsão?','Reclamação'],['Mateus Ferreira','A clínica abre aos sábados?','Dúvida'],['Larissa Martins','Recebi uma mensagem sobre meu horário, mas fiquei em dúvida se foi confirmado.','Agendamento'],['Bruno Carvalho','Vou chegar uns 15 minutos atrasado. Ainda consigo ser atendido?','Agendamento'],['Patrícia Gomes','Gostaria de saber o valor da consulta e as formas de pagamento.','Financeiro'],['Gabriel Ribeiro','Meu compromisso é hoje ou amanhã? Acho que anotei errado.','Agendamento'],['Isabela Mendes','Obrigada pelo atendimento de ontem. Fui muito bem recebida!','Elogio'],['Diego Nascimento','Preciso atualizar meu número de telefone no cadastro.','Cadastro'],['Aline Barbosa','Tem estacionamento próximo à clínica?','Informação'],['Thiago Araújo','Não recebi a confirmação do agendamento. Podem conferir?','Agendamento'],['Sofia Cardoso','Quero marcar uma consulta para minha mãe. Como funciona?','Agendamento'],['Felipe Moreira','Tive um imprevisto e não poderei ir. Há multa pelo cancelamento?','Ausência'],['Letícia Teixeira','Vocês aceitam convênio ou o atendimento é particular?','Financeiro'],['André Luiz','Estou na recepção, mas não encontrei meu nome na lista.','Reclamação'],['Vitória Freitas','Posso enviar meus documentos por WhatsApp antes de ir?','Cadastro'],['Rodrigo Melo','Qual o horário de funcionamento durante a semana?','Informação'],['Débora Dias','Gostaria de trocar meu horário da manhã para a tarde.','Agendamento'],['Eduardo Castro','Fiz o pagamento, mas não recebi o comprovante.','Financeiro'],['Bianca Lopes','A consulta é pontual? Tenho outro compromisso depois.','Dúvida'],['Samuel Reis','Preciso de uma declaração de comparecimento. Como solicito?','Documentos'],['Cláudia Pires','Estou tentando agendar desde ontem e não consegui retorno.','Reclamação'],['Vinícius Monteiro','Posso levar acompanhante?','Dúvida'],['Nicole Ramos','Confirmo que estarei aí às 14h. Obrigada!','Confirmação'],['Marcelo Batista','Minha consulta foi desmarcada? Não entendi o aviso que recebi.','Agendamento'],['Amanda Correia','Quais são as opções de pagamento? Aceitam cartão?','Financeiro'],['Igor Santana','Estou com dificuldade para chegar. Pode me mandar um ponto de referência?','Informação'],['Michele Cunha','Quero deixar registrado que fui muito bem atendida.','Elogio'],['Alexandre Lima','Não poderei comparecer. Poderiam liberar o horário para outra pessoa?','Ausência'],['Raquel Vieira','Existe algum preparo necessário antes da consulta?','Dúvida'],['Caio Martins','Meu cadastro está com o sobrenome errado. Como corrigir?','Cadastro'],['Priscila Andrade','A consulta está marcada para qual profissional?','Agendamento'],['Renato Souza','Já estou aguardando há 40 minutos e ninguém me dá uma posição.','Reclamação'],['Elisa Moura','Vocês têm atendimento no horário do almoço?','Informação'],['Danilo Costa','Posso antecipar minha consulta se surgir uma vaga?','Agendamento'],['Marta Oliveira','Perdi o papel com o horário. Podem consultar pelo meu nome?','Agendamento'],['Otávio Santos','Gostaria de saber se posso pagar no dia do atendimento.','Financeiro'],['Jéssica Almeida','Tive um problema familiar e preciso remarcar para outra semana.','Ausência'],['Roberta Silva','O endereço que encontrei na internet está atualizado?','Informação'],['Fábio Rocha','A confirmação que vocês enviaram é para duas pessoas?','Agendamento'],['Nathalia Reis','Quero agradecer pela atenção e paciência da equipe.','Elogio'],['Gustavo Lima','Não entendi a orientação que recebi. Poderia explicar de outra forma?','Dúvida'],['Elaine Souza','Preciso de uma cópia do recibo da última consulta.','Documentos'],['Vitor Hugo','Meu horário é às 9h. Preciso chegar antes?','Agendamento'],['Carolina Dias','Estou sem condições de ir hoje. Como aviso oficialmente?','Ausência'],['Marcos Paulo','A recepção poderia confirmar se meus dados foram cadastrados?','Cadastro'],['Lívia Fernandes','Tem como agendar para um familiar pelo meu WhatsApp?','Agendamento'],['Sérgio Almeida','Achei o atendimento muito demorado e fiquei sem informação.','Reclamação'],['Tainá Costa','Vocês conseguem me informar se há vaga nesta semana?','Agendamento'],['José Carlos','Posso alterar apenas o dia, mantendo o mesmo horário?','Agendamento'],['Manuela Prado','A clínica fica em qual rua? Vou de transporte público.','Informação'],['Everaldo Santos','Confirmo minha presença. Preciso responder mais alguma coisa?','Confirmação'],['Luana Ribeiro','Meu comprovante saiu com o nome incompleto. Podem corrigir?','Documentos'],['Cecília Matos','Gostaria de saber se há tolerância para atraso.','Dúvida'],['Paulo Victor','Não recebi retorno sobre a solicitação que fiz pela manhã.','Reclamação'],['Mônica Alves','Minha consulta é para hoje, mas estou com uma dúvida sobre o horário.','Agendamento'],['Heitor Barros','Quero cancelar o agendamento, pois já resolvi por outro meio.','Ausência'],['Sandra Lopes','Vocês podem me passar as instruções para chegar à clínica?','Informação'],['Davi Oliveira','O valor informado inclui todos os procedimentos?','Financeiro'],['Yasmin Ferreira','Gostaria de confirmar se meu acompanhante pode entrar comigo.','Dúvida'],['Antônio Neto','Agradeço por terem conseguido encaixar meu horário.','Elogio']
+];
+const extra=['Só para confirmar: vocês receberam minha mensagem anterior?','Existe alguma orientação que eu precise seguir antes de ir?','Se não houver vaga hoje, pode ser amanhã pela manhã?','Entendi. E se eu precisar alterar novamente, como faço?','Obrigada pela explicação. Só mais uma dúvida: preciso levar documento com foto?'];
+const STORAGE_KEY='mendesClinicChat_v2';
+const $=id=>document.getElementById(id);
+const basePatients=seed.map((s,i)=>({id:i,name:s[0],initial:s[0].split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase(),first:s[1],tag:s[2],status:i%5===0?'resolvido':'pendente',messages:[{from:'patient',text:s[1],time:'09:'+String(i%60).padStart(2,'0')}],last:s[1]}));
+let patients=loadPatients(),active=null,filter='todos';
+// Reinício único das conversas de Ana Paula (0) e Carlos Eduardo (1).
+(function(){
+  const flag='mendesClinicReset_1';
+  try{
+    if(localStorage.getItem(flag))return;
+    for(const id of [0,1]) patients[id]={...patients[id],status:'pendente',messages:[{from:'patient',text:patients[id].first,time:'09:0'+id}],last:patients[id].first};
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(patients));
+    localStorage.setItem(flag,'1');
+  }catch(e){}
+})();
+// Reinício único das conversas de Ana Paula e Carlos Eduardo (não se repete ao recarregar).
+try{
+  const RESET_KEY='mendesClinicReset_20261229';
+  if(!localStorage.getItem(RESET_KEY)){
+    patients=patients.map(x=>['Ana Paula','Carlos Eduardo'].includes(x.name)?structuredClone(basePatients[x.id]):x);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(patients));
+    localStorage.setItem(RESET_KEY,'1');
+  }
+}catch(e){}
+function loadPatients(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(Array.isArray(saved)) return basePatients.map(base=>{
+      const old=saved.find(x=>x&&x.id===base.id&&x.name===base.name);
+      if(!old||!Array.isArray(old.messages)) return base;
+      const messages=old.messages.filter(m=>m&&typeof m.text==='string'&&(m.from==='agent'||m.from==='patient'));
+      return {...base,status:old.status==='resolvido'?'resolvido':'pendente',messages};
+    });
+  }catch(e){}
+  return basePatients;
+}
+const pending=new Set();
+const drafts={};
+const normalize=s=>String(s??'').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(patients));}catch(e){toast('Não foi possível salvar neste navegador.')}}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2600)}
+function renderList(){const q=normalize($('search').value.trim()),scroll=$('list').scrollTop;$('list').innerHTML='';const visible=patients.filter(p=>(filter==='todos'||p.status===filter)&&normalize(`${p.name} ${p.tag} ${p.messages.at(-1)?.text||''}`).includes(q));visible.forEach(p=>{const last=p.messages[p.messages.length-1];const el=document.createElement('button');el.type='button';el.className='person '+(active===p.id?'selected':'');el.innerHTML=`<div class="avatar">${escapeHtml(p.initial)}</div><div class="personinfo"><div class="personline"><strong>${escapeHtml(p.name)}</strong><small>${last?escapeHtml(last.time):'—'}</small></div><div class="personline"><div class="preview">${escapeHtml(last?last.text:'Conversa sem mensagens')}</div><span class="tag">${escapeHtml(p.tag)}</span></div></div>`;el.addEventListener('click',()=>openChat(p.id));$('list').appendChild(el)});if(!visible.length)$('list').innerHTML='<div class="empty" style="height:150px"><div>Nenhuma conversa encontrada.</div></div>';$('count').textContent=`${patients.length} pacientes • ${visible.length} exibidos`;$('list').scrollTop=scroll;}
+function openChat(id){if(active!==null)drafts[active]=$('reply').value;active=id;const p=patients.find(x=>x.id===id);if(!p)return;$('chathead').innerHTML=`<div class="contact"><div class="avatar">${escapeHtml(p.initial)}</div><div><h3>${escapeHtml(p.name)}</h3><p>Paciente • ${p.status==='resolvido'?'Conversa resolvida':'Em atendimento'}</p></div></div><div class="tools"><button class="tool" id="clear" type="button" title="Apagar mensagens desta conversa">Limpar conversa</button><button class="tool" id="resolve" type="button">${p.status==='resolvido'?'Reabrir conversa':'Finalizar atendimento'}</button><button class="tool" id="restart" type="button">Reiniciar chat</button></div>`;$('reply').disabled=false;$('reply').value=drafts[id]||'';$('send').disabled=pending.has(id);$('reply').placeholder='Escreva uma resposta para '+p.name+'...';renderMessages();renderList();$('done').hidden=true;
+const restart=()=>{
+  if(pending.has(id)){toast('Aguarde a resposta do paciente antes de reiniciar.');return;}
+  if(!confirm('Reiniciar o chat? As mensagens desta conversa serão apagadas.'))return;
+  p.messages=[{from:'patient',text:p.first,time:now()}];p.last=p.first;p.status='pendente';drafts[id]='';$('reply').value='';
+  save();openChat(id);toast('Chat reiniciado.');
+};
+$('restart').onclick=restart;$('done-restart').onclick=restart;
+$('done-ok').onclick=()=>{$('done').hidden=true;$('reply').focus()};
+$('clear').onclick=()=>{if(pending.has(id)){toast('Aguarde a resposta do paciente antes de limpar.');return;}if(confirm('Deseja realmente limpar as mensagens desta conversa?')){p.messages=[];p.last='Conversa limpa';save();renderMessages();renderList();toast('Conversa limpa.')}};$('resolve').onclick=()=>{if(pending.has(id)){toast('Aguarde a resposta do paciente antes de finalizar.');return;}p.status=p.status==='resolvido'?'pendente':'resolvido';save();openChat(id);if(p.status==='resolvido')$('done').hidden=false;else toast('Conversa reaberta.')}}
+function renderMessages(){const p=patients.find(x=>x.id===active);$('messages').innerHTML='<div class="day">HOJE • ATENDIMENTO DIGITAL</div>';if(!p||!p.messages.length){$('messages').innerHTML+='<div class="empty"><div><b>Conversa pronta para continuar</b>Envie uma mensagem para iniciar o atendimento.</div></div>';return;}p.messages.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.from==='agent'?'agent':'patient');d.innerHTML=`<div><div class="bubble">${escapeHtml(m.text)}</div><div class="time">${m.from==='agent'?'Você':'Paciente'} • ${escapeHtml(m.time)}</div></div>`;$('messages').appendChild(d)});$('messages').scrollTop=$('messages').scrollHeight;}
+function now(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function send(){
+  if(active===null||pending.has(active))return;
+  const input=$('reply'),txt=input.value.trim();if(!txt)return;
+  const p=patients.find(x=>x.id===active);
+  p.messages.push({from:'agent',text:txt,time:now()});
+  pending.add(p.id);input.value='';drafts[p.id]='';$('send').disabled=true;
+  save();renderMessages();renderList();
+  setTimeout(()=>{
+    try{p.messages.push({from:'patient',text:adjustGender(nextReply(txt,p),p),time:now()});save();}
+    finally{
+      pending.delete(p.id);
+      if(active===p.id){renderMessages();$('send').disabled=false;}
+      renderList();
+    }
+  },700);
+}
+// Trata respostas curtas e nunca repete uma fala que o paciente já usou há pouco.
+function nextReply(txt,p){
+  const t=normalize(txt).replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+  const recent=p.messages.filter(m=>m.from==='patient').slice(-8).map(m=>m.text);
+  // Pedidos de dados: respondidos sempre, qualquer que seja o jeito de pedir.
+  const raw=normalize(txt);
+  const request=/\?|\b(confirm(a|e|ar)|inform(a|e|ar)|diga|dizer|diz|fala|falar|passa|passe|passar|envia|envie|enviar|manda|mande|mandar|preciso|precisamos|precisaria|qual|poderia|pode|gostaria de saber)\b/.test(raw);
+  const statement=!raw.includes('?')&&/\b(nosso|nossa|estamos|ja esta|registrad[oa]|atualizad[oa]|confirmad[oa]|recebemos|recebi|anotad[oa]|anotei|obrigad[oa])\b/.test(raw);
+  if(request||!statement){
+    const data=[
+      [/(seu|teu) nome|nome completo|como (voce )?se chama/,'Meu nome completo é '+p.name+'.'],
+      [/data de nascimento|quando (voce )?nasceu/,'Minha data de nascimento é 12/05/1988.'],
+      [/sua idade|quantos anos/,'Tenho 38 anos.'],
+      [/\bcpf\b/,'Meu CPF é 000.000.000-00 (dado fictício para treinamento).'],
+      [/\btelefone\b|\bwhatsapp\b|(seu|teu) (numero|contato)/,'Meu telefone é (75) 90000-0000.'],
+      [/\be[- ]?mail\b/,'Meu e-mail é paciente@exemplo.com.'],
+      [/(?<!nosso )\bendereco\b(?! da clinica)|onde (voce )?mora|(seu|teu) cep/,'Meu endereço é Rua das Acácias, 125, Centro.'],
+      [/convenio|plano de saude/,'Vou fazer o atendimento particular, sem convênio.'],
+      [/(qual|que) (horario|periodo|turno)|manha ou (a )?tarde/,'Prefiro pela manhã, se houver disponibilidade.'],
+      [/(qual|que) (dia|data)\b(?! de nasc)(?!.*(sua consulta|a consulta e))/,'Quinta-feira seria melhor para mim.']
+    ].filter(([re])=>re.test(raw)).map(([,answer])=>answer);
+    if(data.length) return data.join(' ');
+  }
+  // Perguntas diretas comuns: a resposta vale mesmo que já tenha sido dita.
+  const direct=[
+    [/((qual|que) (dia|data)|quando).*(sua consulta|a consulta e)/,/amanha/.test(normalize(p.first))?'A minha consulta é amanhã.':'Não tenho certeza da data. Pode verificar para mim, por favor?'],
+    [/(qual|que|tipo de) (consulta|especialidade|medico|exame)(?!.*(dia|data|horario))|consulta (de que|com quem)|qual (e )?(a )?especialidade/,'É uma consulta com clínico geral.'],
+    [/(algo|alguma coisa|alguma duvida) (a )?mais|mais alguma (coisa|duvida)|posso ajudar (em|com) (algo|mais)/,'Não, era só isso. Obrigada pela atenção!'],
+    [/qual (e )?(a )?sua duvida|o que (voce |a senhora |o senhor )?(deseja|precisa|gostaria)|motivo (do|de) (seu )?contato|como (posso|podemos) (te |lhe )?ajudar|em que (posso|podemos)/,p.first.replace(/^(Bom dia|Boa tarde|Boa noite|Olá)[!,.]?\s*/i,'')],
+    [/primeira (vez|consulta)|ja (e|foi) paciente/,'Já sou paciente da clínica.'],
+    [/(vai|ira|consegue|pode|podera) (mesmo )?(comparecer|vir)|confirma (a )?(sua )?presenca/,p.tag==='Ausência'?'Não vou conseguir comparecer.':'Sim, vou comparecer.'],
+    [/(quer|deseja|gostaria de|vamos) (remarcar|reagendar)/,'Sim, quero remarcar.'],
+    [/(tem|trouxe|possui|vai trazer) .*(documento|identidade|exame)/,'Sim, vou levar os documentos.'],
+    [/(esta|tudo) (bem|certo|bom)\s*\?/,'Sim, tudo certo. Obrigada!']
+  ].find(([re])=>re.test(raw));
+  if(direct&&(request||/\?/.test(raw))&&!/^(ola|oi|bom dia|boa tarde|boa noite)\b.*(ajud|tudo (bem|bom))/.test(t)) return direct[1];
+  // Cumprimentos e "como posso ajudar?": o paciente cumprimenta e retoma o próprio assunto.
+  const greeting=/^(ola|oi|bom dia|boa tarde|boa noite)\b/.test(t);
+  const rest=t.replace(/\b(ola|oi|bom dia|boa tarde|boa noite|tudo bem|tudo bom|como vai|senhora?|em que|no que|como|posso|podemos|te|lhe|ajudar|ajuda|la)\b/g,'').replace(new RegExp(normalize(p.name).split(' ').join('|'),'g'),'').trim();
+  if(!rest&&(greeting||/ajud/.test(t))){
+    const subject={'Agendamento':'sobre a minha consulta','Ausência':'sobre a remarcação da minha consulta','Reclamação':'sobre o meu atendimento','Informação':'sobre a informação que pedi','Confirmação':'sobre a confirmação da minha presença','Financeiro':'sobre a questão do pagamento'}[p.tag]||'sobre a minha dúvida';
+    const hello=(t.match(/bom dia|boa tarde|boa noite/)||['olá'])[0];
+    const start=hello[0].toUpperCase()+hello.slice(1);
+    return /ajud/.test(t)?start+'! Preciso de ajuda '+subject+', por favor.':start+'! Tudo bem? Entrei em contato '+subject+'.';
+  }
+  let options;
+  if(/^(sim|isso|isso mesmo|correto|exato|exatamente|esta sim|sim senhora?|sim esta|sim estao)$/.test(t))
+    options=['Que ótimo, obrigada por confirmar!','Perfeito, então fica combinado.','Certo, muito obrigada pela atenção. Até mais!'];
+  else if(/^(nao|infelizmente nao|ainda nao)$/.test(t))
+    options=['Entendi. O que precisa ser feito para resolver?','Certo. Há alguma outra opção?','Tudo bem. Pode me avisar quando houver novidade?'];
+  else if(/^(ok|okay|certo|combinado|beleza|perfeito|ta bom|tudo bem)$/.test(t))
+    options=['Combinado, obrigada!','Certo, fico no aguardo.','Obrigada pela atenção. Até mais!'];
+  else options=[patientReply(txt,p),'Entendi. Pode me dar mais detalhes, por favor?','Certo. E qual é o próximo passo?','Desculpe, não entendi bem. Pode explicar de outra forma?'];
+  return withoutRepeats(options.find(o=>!recent.includes(adjustGender(o,p)))||options[0],txt,p);
+}
+// Perguntas sobre o mesmo assunto contam como repetidas, mesmo com outras palavras.
+const TOPICS=[
+  ['proximo-passo',/proximo passo|como seguimos|mais alguma coisa|qual sera a solucao/],
+  ['retorno',/retorno|me avisar|novidade/],
+  ['vagas',/remarcar|reagendar|novo horario|outra data|outro dia|outra opcao|outra(s)? alternativa|alguma alternativa|quais (datas|opcoes|horarios)|opcao pela manha|encaixe|se surgir um horario|se nao houver vaga/],
+  ['registro',/registrad|esta confirmad|confirmar a data|confirmar o dia|confirmada\b|confirmar a remarcacao|pode reservar/],
+  ['documentos',/documento/],
+  ['antecedencia',/antecedencia|orientacao que eu precise/],
+  ['endereco',/endereco|onde fica|perto do centro/],
+  ['pagamento',/pagamento|valor/],
+  ['esclarecer',/mais detalhes|outra forma|qual informacao|o que precisa/]
+];
+const topicsOf=text=>TOPICS.filter(([,re])=>re.test(normalize(text))).map(([name])=>name);
+const isAsk=part=>/\?|gostaria/i.test(part);
+function withoutRepeats(answer,txt,p){
+  const said=p.messages.filter(m=>m.from==='patient').map(m=>m.text);
+  const asked=said.flatMap(m=>(m.match(/[^.!?]+[.!?]*/g)||[]).filter(isAsk));
+  const used=new Set(asked.flatMap(topicsOf)),exact=new Set(asked.map(q=>normalize(q).trim()));
+  const kept=(answer.match(/[^.!?]+[.!?]*/g)||[answer]).filter(part=>
+    !isAsk(part)||(!exact.has(normalize(part).trim())&&!topicsOf(part).some(x=>used.has(x))));
+  const result=kept.join('').trim();
+  const cut=result.length<answer.trim().length;
+  if(result.length>(cut?25:0)) return result;
+  // Sem pergunta nova: o paciente apenas reconhece a orientação.
+  const acks=normalize(txt).includes('?')
+    ?['Sobre isso, não tenho mais nada a acrescentar.','Por mim, está tudo certo.','Pode seguir como for melhor para a clínica.']
+    :['Certo, obrigada pela informação.','Entendido, muito obrigada.','Tudo bem, fico no aguardo.','Combinado, agradeço a atenção.','Está bem, obrigada por me atender.'];
+  const last=said.slice(-acks.length+1);
+  return acks.find(a=>!last.includes(adjustGender(a,p)))||acks[0];
+}
+const MALE=['Mateus','Danilo','Everaldo','Carlos','João','Rafael','Lucas','Pedro','Gabriel','Bruno','Felipe','Gustavo','Marcelo','André','Diego','Thiago','Rodrigo','Eduardo','Matheus','Leonardo','Vinícius','Daniel','Henrique','Ricardo','Paulo','Fernando','Marcos','Antônio','José','Francisco','Luiz','Roberto','Sérgio','Caio','Igor','Renato','Otávio','Samuel','Davi','Arthur','Miguel','Heitor','Murilo','Enzo','Fábio','Leandro','Alexandre','Vitor'];
+function adjustGender(text,p){
+  return MALE.includes(p.name.split(' ')[0])?text.replace(/Obrigada/g,'Obrigado').replace(/obrigada/g,'obrigado'):text;
+}
+function patientReply(reply,p){
+ const t=reply.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const has=(...words)=>words.some(w=>t.includes(w));
+ const pick=arr=>arr[(p.id+p.messages.length)%arr.length];
+ const lastPatient=[...p.messages.slice(0,-1)].reverse().find(m=>m.from==='patient')?.text||p.first||'';
+ const prev=lastPatient.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+   // Despedida do atendente: o paciente se despede e não reabre o assunto.
+  if(!reply.includes('?') && /a (sua )?disposicao|ate (breve|logo|mais|la)\b|tenha (um|uma) (bom|boa|otim)|de nada|por nada|agradecemos (o|pelo) contato/.test(t))
+    return pick(['Obrigada, até logo!','Certo, muito obrigada. Até mais!','Agradeço pela atenção. Tenha um bom dia!']);
+  // Negativas vêm antes, para "não temos horário" não virar uma oferta.
+  if(/nao (temos|ha|tem|existe|possuimos) (mais )?(horario|vaga|disponibilidade)|sem (vaga|disponibilidade)|nao esta disponivel/.test(t))
+    return pick(['Entendi. Você poderia verificar outra data próxima, por favor?','Tudo bem. Se surgir um horário, pode me avisar?']);
+  if(/nao (esta|foi|ficou) (agendad|confirmad|remarcad)/.test(t))
+    return 'Entendi. O que falta para confirmar o meu horário?';
+  // Pedidos de dados, com ou sem ponto de interrogação.
+  const asks=reply.includes('?')||/\b(informe|informar|confirme|envie|passe|passa|diga|qual)\b/.test(t);
+  if(asks && has('nome completo','seu nome')) return 'Meu nome completo é '+p.name+'.';
+  if(asks && has('data de nascimento','quando nasceu')) return 'Minha data de nascimento é 12/05/1988.';
+
+  // Encerramento correto: se o atendente já confirmou o agendamento,
+ // o paciente agradece e não volta a falar de ausência ou remarcação.
+ if(has('pronto esta agendado','esta agendado','ficamos a disposicao','agendamento concluido','agendamento realizado','sua consulta esta marcada','consulta confirmada com sucesso')){
+   return pick(['Muito obrigada pela ajuda! Até a consulta, então.','Perfeito, agradeço pela atenção. Já deixei anotado aqui. Até lá!','Obrigada por confirmar! Estarei aí no dia e horário combinados.','Certo, ficou anotado. Agradeço pelo atendimento e até breve!']);
+ }
+
+ // Primeiro, interpreta a resposta mais recente do atendente.
+ if(has('ja esta remarcado','ja foi remarcado','remarcacao realizada','reagendamento realizado','agendamento alterado','consulta remarcada','horario remarcado')){
+   return pick(['Ah, perfeito! Muito obrigada por resolver. Então está confirmado, certo?','Que bom, agradeço pela ajuda! Pode me confirmar a data e o horário que ficaram registrados?','Ótimo, obrigada por organizar a remarcação. Vou me programar para comparecer.']);
+ }
+ if(has('temos horario','temos um horario','temos disponibilidade','ha horario','tem vaga','esta disponivel') && /\d{1,2}/.test(reply)){
+   return pick(['Esse horário funciona para mim! Pode reservar, por favor?','Pode ser nesse dia e horário, sim. Agradeço!','Tenho interesse nesse horário. Você consegue confirmar a remarcação para mim?']);
+ }
+ if(has('agendado para','consulta ficou para','ficou marcado para','sua consulta sera','confirmamos para','esta confirmado para')){
+   return pick(['Perfeito! Confirmo minha presença nessa data. Obrigada por avisar.','Certo, já anotei. Obrigada por confirmar o dia e o horário!','Ótimo, estarei lá. Preciso chegar com antecedência?']);
+ }
+ if(has('endereco da clinica','estamos localizados','nosso endereco','a clinica fica','ponto de referencia')){
+   return pick(['Agora entendi onde fica. Muito obrigada pela orientação!','Perfeito, vou usar esse ponto de referência para chegar.','Obrigada! Vou me organizar para chegar alguns minutos antes.']);
+ }
+ if(has('vou verificar','vou consultar','vou conferir','um momento','aguarde','ja vejo','vou confirmar','estou verificando')){
+   return pick(['Tudo bem, obrigada por verificar. Fico no aguardo.','Sem problema! Obrigada pela atenção, pode me avisar quando tiver uma resposta.','Certo, vou aguardar por aqui.']);
+ }
+ if(has('nao temos horario','sem disponibilidade','nao ha vaga')){
+   return pick(['Entendi. Você poderia verificar outra data próxima, por favor?','Tudo bem. Se surgir um horário, pode me avisar?','Há possibilidade de encaixe ou devo procurar outro dia?']);
+ }
+
+ // Responde diretamente às perguntas do atendente.
+ if(reply.includes('?') && has('seu endereco','teu endereco','endereco completo','qual seu endereco','me informe seu endereco','me passa seu endereco','qual seu cep','onde voce mora'))
+   return pick(['Claro! Meu endereço é Rua das Acácias, 125, Centro. O CEP é 48.700-000.','Meu endereço é Rua do Comércio, nº 48, bairro Centro.','Moro na Avenida Principal, nº 210. Posso informar um ponto de referência também.']);
+ if(reply.includes('?') && has('seu nome','qual seu nome','nome completo','confirma seu nome')) return 'Meu nome completo é '+p.name+'.';
+ if(reply.includes('?') && has('data de nascimento','quando nasceu','sua idade','quantos anos')) return 'Minha data de nascimento é 12/05/1988.';
+ if(reply.includes('?') && has('qual horario','que horario','qual periodo','manha ou tarde','qual turno'))
+   return pick(['Prefiro pela manhã, se houver disponibilidade.','À tarde fica melhor para mim.','Tenho flexibilidade, mas prefiro depois das 10h.']);
+ if(reply.includes('?') && has('consegue comparecer','pode comparecer','vai comparecer','confirma sua presenca','vai conseguir vir'))
+   return pick(['Sim, consigo comparecer. Pode manter meu horário, por favor.','Sim, confirmo minha presença. Obrigada por confirmar comigo.','Consigo sim! Pode considerar minha presença confirmada.']);
+ if(reply.includes('?') && has('motivo','por que nao','porque nao','o que aconteceu','qual foi o problema'))
+   return p.tag==='Ausência'?'Tive um imprevisto e não vou conseguir comparecer. Por isso gostaria de remarcar.':'Estou tentando me organizar e evitar qualquer problema com meu atendimento.';
+ if(reply.includes('?') && has('documento','documentos','identidade','cpf','comprovante','pedido medico'))
+   return 'Vou separar meus documentos e exames. Precisa levar algum documento específico?';
+ if(reply.includes('?') && has('telefone','numero para contato','whatsapp','melhor contato'))
+   return 'Pode falar comigo por este WhatsApp mesmo. É o contato que estou acompanhando.';
+ if(reply.includes('?') && has('qual dia','que dia','qual data','para quando','dia da consulta'))
+   return pick(['Tenho disponibilidade na terça-feira.','Quinta-feira seria melhor para mim.','Posso na sexta-feira pela manhã.']);
+
+ // Reconhece uma orientação ou resposta curta sem reiniciar a conversa.
+ if(has('obrigado','obrigada','agradecemos','agradeco')) return pick(['Eu que agradeço pela atenção!','Obrigada pela ajuda e pela paciência.','Agradeço pelo retorno!']);
+ if(has('pode sim','claro que sim','sem problema','com certeza')) return 'Que bom! Obrigada por confirmar. Como seguimos agora?';
+ if(has('nao sera possivel','nao conseguimos')) return 'Entendi. Existe alguma alternativa para resolver minha solicitação?';
+ if(reply.includes('?')) return 'Desculpe, não entendi a pergunta. Pode explicar de outra forma, por favor.';
+
+ // Para mensagens informativas, mantém o assunto e faz uma pergunta útil.
+ if(has('remarcar','reagendar','nova data','outro dia','disponibilidade','horario disponivel','vaga'))
+   return pick(['Tenho interesse em remarcar. Quais datas e horários estão disponíveis?','Pode verificar uma opção pela manhã, por favor?','Gostaria de remarcar, sim. Como faço para confirmar o novo horário?']);
+ if(has('cancelar','cancelamento','ausencia registrada')) return 'Entendi. A ausência ficou registrada, certo? Gostaria de saber como faço para marcar uma nova data.';
+ if(has('confirmado','confirmada','confirmo','presenca confirmada','agendamento confirmado')) return 'Ótimo, obrigada! Já anotei aqui e vou me organizar para comparecer.';
+ if(has('atraso','tolerancia','pontualidade')) return 'Obrigada por explicar. Se eu perceber que vou atrasar, aviso por aqui.';
+ if(has('desculpe','lamentamos','demora','reclamacao')) return 'Agradeço por me ouvir. Você consegue me informar qual será o próximo passo e quando terei um retorno?';
+
+ // Evita repetir a mensagem inicial ou a fala anterior do paciente.
+ if(p.tag==='Reclamação') return 'Obrigada por tentar resolver. Gostaria de saber qual será a solução e quando posso esperar um retorno.';
+ if(p.tag==='Ausência') return 'Entendi. Como não vou conseguir comparecer, gostaria de remarcar. Quais opções vocês têm?';
+ if(p.tag==='Confirmação'||p.tag==='Agendamento') return 'Perfeito, obrigada! Só gostaria de confirmar se o dia e o horário estão registrados corretamente.';
+ if(p.tag==='Financeiro') return 'Entendi. Você poderia detalhar o valor e explicar quais formas de pagamento estão disponíveis?';
+ return pick(['Entendi, obrigada por explicar. Qual seria o próximo passo para resolver isso?','Certo, vou seguir essa orientação. Preciso fazer mais alguma coisa?','Agora ficou mais claro. Obrigada pela atenção!']);
+}
+$('send').onclick=send;$('reply').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('search').addEventListener('input',renderList);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderList()}));
+renderList();openChat(0);
+</script></body></html>
